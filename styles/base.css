@@ -1,0 +1,329 @@
+/* base.css — TaskFlow Interface */
+
+/* TaskFlow Color System - Light Theme (Default) */
+:root {
+    /* Primary Colors - TaskFlow Orange */
+    --primary: #ff6b35;
+    --primary-dark: #e55a2b;
+    --primary-light: #ff8a65;
+    --primary-container: #fff3e0;
+    --primary-hover: #ff8a65;
+    
+    /* Secondary Colors */
+    --secondary: #172b4d;
+    --secondary-light: #253858;
+    --secondary-container: #f4f5f7;
+    
+    /* Accent Colors */
+    --accent: #ff5630;
+    --accent-light: #ff8f73;
+    --accent-container: #ffebe6;
+    
+    /* Status Colors */
+    --status-todo: #95a5a6;
+    --status-in-progress: #3498db;
+    --status-review: #ff8b00;
+    --status-done: #27ae60;
+    
+    /* Column Colors - Enhanced for Light Theme */
+    --column-yesterday: #8B4513;
+    --column-today: #FF8C00;
+    --column-this-week: #6A0DAD;
+    --column-later: #00695C;
+    
+    /* Tag Colors */
+    --tag-red: #e74c3c;
+    --tag-orange: #f39c12;
+    --tag-yellow: #f1c40f;
+    --tag-green: #27ae60;
+    --tag-blue: #3498db;
+    --tag-purple: #9b59b6;
+    --tag-pink: #e91e63;
+    --tag-grey: #95a5a6;
+    
+    /* Modal Colors - Light Theme - High Contrast */
+    --modal-bg: #ffffff;
+    --modal-border: #d1d5db;
+    --modal-overlay: rgba(0, 0, 0, 0.5);
+    --modal-danger: #dc2626;
+    --modal-secondary: #f9fafb;
+    --modal-text-muted: #374151;
+    --modal-text-secondary: #111827;
+    --modal-primary: #2563eb;
+    --modal-primary-hover: #1d4ed8;
+    --modal-danger-hover: #b91c1c;
+    
+    /* Bookmark Colors */
+    --bookmark-1: #ff6b6b;
+    --bookmark-2: #4ecdc4;
+    --bookmark-3: #45b7d1;
+    --bookmark-4: #96ceb4;
+    --bookmark-5: #feca57;
+    --bookmark-6: #ff9ff3;
+    --bookmark-7: #54a0ff;
+    --bookmark-8: #5f27cd;
+    --bookmark-9: #00d2d3;
+    --bookmark-10: #ff9f43;
+    
+    
+    /* Background Colors - Eye Comfort */
+    --background: #fafbfc;
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --surface-hover: #f8fafc;
+    --surface-selected: #e0f2fe;
+    
+    /* Text Colors - High Contrast */
+    --text-primary: #000000;
+    --text-secondary: #1a202c;
+    --text-muted: #4a5568;
+    --text-inverse: #ffffff;
+    --text-link: #2563eb;
+    
+    /* Border Colors - Improved Contrast */
+    --border: #e8ecf0;
+    --border-hover: #d1d9e0;
+    --border-focus: #3182ce;
+    --border-light: #f4f6f8;
+    
+    /* Shadow Colors */
+    --shadow-light: 0 1px 3px rgba(9, 30, 66, 0.15);
+    --shadow-medium: 0 2px 8px rgba(9, 30, 66, 0.15);
+    --shadow-heavy: 0 4px 12px rgba(9, 30, 66, 0.15);
+    
+    /* Toast Colors */
+    --toast-bg: #1f2937;
+    --toast-text: #ffffff;
+    
+    /* Jira Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+    
+    /* Typography Scale */
+    --text-xxs: 10px;
+    --text-xs: 11px;
+    --text-sm: 12px;
+    --text-base: 14px;
+    --text-md: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --text-3xl: 28px;
+    
+    /* Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    
+    /* Border Radius */
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+    --radius-xl: 8px;
+    --radius-2xl: 12px;
+    --radius-full: 50%;
+    
+    /* Transitions */
+    --transition-fast: 0.1s ease-out;
+    --transition-normal: 0.15s ease-out;
+    --transition-slow: 0.2s ease-out;
+    
+    /* Legacy variables for compatibility */
+    --muted: var(--text-muted);
+    --focus-outline: 2px solid var(--primary);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.42857143;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Jira-Style Buttons */
+button {
+    font-family: var(--font-primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: var(--space-2) var(--space-3);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+}
+
+button:active {
+    background: var(--surface-selected);
+    border-color: var(--primary);
+}
+
+button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary-container);
+}
+
+button.primary {
+    background: var(--primary);
+    color: var(--text-inverse);
+    border-color: var(--primary);
+}
+
+button.primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+/* Jira-Style Input Fields */
+input, textarea, select {
+    font-family: var(--font-primary);
+    font-size: var(--text-base);
+    font-weight: 400;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+    min-height: 32px;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-container);
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Simple helpers */
+.loading {
+    padding: 16px;
+    color: var(--muted);
+}
+
+.hidden {
+    display: none;
+}
+
+.p-2 {
+    padding: 8px;
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    /* Primary Colors - Adjusted for dark theme */
+    --primary: #ff8a65;
+    --primary-dark: #ff6b35;
+    --primary-light: #ffab91;
+    --primary-container: #2d1b0e;
+    --primary-hover: #ffab91;
+    
+    /* Secondary Colors */
+    --secondary: #e2e8f0;
+    --secondary-light: #f1f5f9;
+    --secondary-container: #1e293b;
+    
+    /* Accent Colors */
+    --accent: #ff8f73;
+    --accent-light: #ffb3a0;
+    --accent-container: #2d1b0e;
+    
+    /* Status Colors - Adjusted for dark theme */
+    --status-todo: #64748b;
+    --status-in-progress: #60a5fa;
+    --status-review: #fb923c;
+    --status-done: #4ade80;
+    
+    /* Column Colors - Adjusted for dark theme */
+    --column-yesterday: #a78bfa;
+    --column-today: #fbbf24;
+    --column-this-week: #c084fc;
+    --column-later: #14b8a6;
+    
+    /* Modal Colors - Dark theme - Improved Contrast */
+    --modal-bg: #2d3748;
+    --modal-border: #4a5568;
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+    --modal-danger: #fc8181;
+    --modal-secondary: #4a5568;
+    --modal-text-muted: #a0aec0;
+    --modal-text-secondary: #e2e8f0;
+    --modal-primary: #63b3ed;
+    --modal-primary-hover: #4299e1;
+    --modal-danger-hover: #f56565;
+    
+    /* Background Colors - Dark theme */
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-elevated: #334155;
+    --surface-hover: #334155;
+    --surface-selected: #1e40af;
+    
+    /* Text Colors - Dark theme - Improved Contrast */
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #a0aec0;
+    --text-inverse: #1a202c;
+    --text-link: #63b3ed;
+    
+    /* Border Colors - Dark theme - Improved Contrast */
+    --border: #4a5568;
+    --border-hover: #718096;
+    --border-focus: #63b3ed;
+    --border-light: #2d3748;
+    
+    /* Shadow Colors - Dark theme */
+    --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-heavy: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+    /* Toast Colors - Dark theme */
+    --toast-bg: #374151;
+    --toast-text: #ffffff;
+    
+    /* Legacy variables for compatibility */
+    --muted: var(--text-muted);
+    --focus-outline: 2px solid var(--primary);
+}

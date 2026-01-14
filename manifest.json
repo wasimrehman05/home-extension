@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks + Light Board",
+  "description": "Lightweight Trello-style board with bookmarks on the left and a persistent task organizer on the right (Manifest V3).",
+  "version": "1.0.0",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "alarms"
+  ],
+  "action": {
+    "default_title": "Open Bookmarks Board",
+    "default_popup": "/index.html"
+  },
+  "chrome_url_overrides": {
+    "newtab": "/index.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "service/service_worker.js"
+  },
+  "host_permissions": [],
+  "options_page": "pages/options.html"
+}

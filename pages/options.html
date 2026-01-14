@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bookmarks Board — Options</title>
+    <link rel="stylesheet" href="../styles/base.css" />
+    <link rel="stylesheet" href="../styles/components.css" />
+</head>
+
+<body>
+    <main class="options-root">
+        <h1>Options & Defaults</h1>
+        <section>
+            <h2>Theme & Colors</h2>
+            <label>Left pane background <input id="opt-left-color" type="color" /></label>
+            <label>Right pane background <input id="opt-right-color" type="color" /></label>
+        </section>
+
+        <section>
+            <h2>Card Colors</h2>
+            <div class="card-swatches">
+                <div><label>Yesterday <input data-card="Yesterday" class="card-color" type="color" /></label></div>
+                <div><label>Today <input data-card="Today" class="card-color" type="color" /></label></div>
+                <div><label>This Week <input data-card="This Week" class="card-color" type="color" /></label></div>
+                <div><label>Later <input data-card="Later" class="card-color" type="color" /></label></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Maintenance</h2>
+            <button id="opt-run-maintenance">Run maintenance now</button>
+            <button id="opt-reset-board">Reset board (keeps bookmarks settings)</button>
+        </section>
+
+        <script type="module">
+            import { Storage } from '../scripts/storage.js';
+            import { UI } from '../scripts/ui.js';
+
+            (async () => {
+                await Storage.init();
+                const cfg = await Storage.get();
+                const leftColor = document.getElementById('opt-left-color');
+                const rightColor = document.getElementById('opt-right-color');
+                leftColor.value = cfg.settings.leftPaneColor;
+                rightColor.value = cfg.settings.rightPaneColor;
+
+                const cardInputs = document.querySelectorAll('.card-color');
+                cardInputs.forEach(inp => {
+                    const card = inp.dataset.card;
+                    inp.value = cfg.settings.cardColors[card] || '#ffffff';
+                    inp.addEventListener('input', async (e) => {
+                        cfg.settings.cardColors[card] = e.target.value;
+                        await Storage.set(cfg);
+                    });
+                });
+
+                leftColor.addEventListener('input', async (e) => {
+                    cfg.settings.leftPaneColor = e.target.value;
+                    await Storage.set(cfg);
+                });
+                rightColor.addEventListener('input', async (e) => {
+                    cfg.settings.rightPaneColor = e.target.value;
+                    await Storage.set(cfg);
+                });
+
+                document.getElementById('opt-run-maintenance').addEventListener('click', () => {
+                    chrome.runtime.sendMessage({ action: 'run-maintenance' });
+                    UI.toast('Maintenance requested');
+                });
+
+                document.getElementById('opt-reset-board').addEventListener('click', async () => {
+                    if (!confirm('Reset all tasks and board state? Bookmarks UI state and custom titles will be kept.')) return;
+                    // Reset tasks and settings that belong to board
+                    cfg.tasks = [];
+                    cfg.settings.cardColors = {
+                        "Yesterday": "#FFE8E8",
+                        "Today": "#E8FFF1",
+                        "This Week": "#E8F0FF",
+                        "Later": "#FFF8E8"
+                    };
+                    cfg.settings.lastRolloverISTDate = null;
+                    await Storage.set(cfg);
+                    UI.toast('Board reset complete');
+                });
+            })();
+        </script>
+    </main>
+</body>
+
+</html>

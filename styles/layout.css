@@ -1,0 +1,306 @@
+/* layout.css — split layout and responsiveness */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-4);
+    gap: var(--space-4);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 56px;
+}
+
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.header-left h1 {
+    font-family: var(--font-primary);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.header-left .logo {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-inverse);
+    font-weight: 700;
+    font-size: var(--text-lg);
+}
+
+.header-left .logo-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-center {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 var(--space-4);
+}
+
+.header-center input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    border-radius: 24px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-center input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-container), 0 4px 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+    background: var(--surface-elevated);
+}
+
+.header-center input::placeholder {
+    color: var(--text-muted);
+}
+
+.header-right {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
+}
+
+.header-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.tab-button {
+    padding: var(--space-1) var(--space-2);
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: relative;
+    transition: all var(--transition-normal);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle[data-theme="dark"] {
+    content: "☀️";
+}
+
+.theme-toggle[data-theme="light"] {
+    content: "🌙";
+}
+
+
+.header-left button {
+    font-size: var(--text-base);
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    min-height: 32px;
+    min-width: 32px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    transition: all var(--transition-fast);
+}
+
+.header-left button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+
+
+.split-layout {
+    display: flex;
+    width: 100%;
+    height: calc(100% - 85px);
+    gap: var(--gap);
+}
+
+/* Left Pane - Wider Sidebar (1/4 of window) */
+.left-pane {
+    flex: 0 0 25%;
+    min-width: 300px;
+    max-width: 400px;
+    background: var(--surface);
+    padding: 0;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    box-shadow: var(--shadow-light);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Right Pane */
+.right-pane {
+    flex: 1;
+    padding: var(--space-4);
+    overflow: auto;
+    background: var(--background);
+    min-height: calc(100vh - 56px);
+}
+
+/* Board layout */
+.board {
+    white-space: nowrap;
+    -webkit-user-select: none;
+    user-select: none;
+    scrollbar-color: var(--surface) var(--border);
+    scrollbar-width: auto;
+    
+    width: 100%;
+    height: 96%;
+    overflow: auto hidden;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0px;
+    list-style: none;
+    justify-content: flex-start;
+    transition: padding 0.2s ease-in-out;
+}
+
+.board li {
+    display: block;
+    flex-shrink: 0;
+    align-self: flex-start;
+    padding: var(0rem, 0) 6px;
+    height: 100%;
+    white-space: nowrap;
+    list-style: none;
+    text-align: -webkit-match-parent;
+    unicode-bidi: isolate;
+}
+
+
+.card-col {
+    display: flex;
+    position: relative;
+    box-sizing: border-box;
+    flex-basis: 320px;
+    flex-direction: column;
+    flex-grow: 0;
+    flex-shrink: 0;
+    align-self: start;
+    justify-content: space-between;
+    width: 320px;
+    max-height: 100%;
+    padding-bottom: 0;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    box-shadow: var(--shadow-light);
+    color: var(--text-primary);
+    vertical-align: top;
+    white-space: normal;
+    scroll-margin: var(--space-2);
+    border: 1px solid var(--border);
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+.card-col:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    border-bottom: none;
+    background: var(--primary);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    color: var(--text-inverse);
+}
+
+/* Colored headers for different columns */
+.card-col[data-card="Yesterday"] .card-header {
+    background: var(--column-yesterday);
+}
+
+.card-col[data-card="Today"] .card-header {
+    background: var(--column-today);
+}
+
+.card-col[data-card="This Week"] .card-header {
+    background: var(--column-this-week);
+}
+
+.card-col[data-card="Later"] .card-header {
+    background: var(--column-later);
+}
+
+.card-body {
+    padding: var(--space-4);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-height: 250px;
+    background: var(--surface);
+}
+
+/* Responsive: collapse left pane below 900px */
+@media (max-width: 900px) {
+    .left-pane {
+        display: none;
+        width: 0;
+    }
+
+    .split-layout {
+        flex-direction: column;
+    }
+
+    .board-row {
+        flex-wrap: nowrap;
+    }
+
+    .card-col {
+        min-width: 260px;
+    }
+}

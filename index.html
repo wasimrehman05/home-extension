@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <script src="scripts/theme.js"></script>
+</head>
+
+<body>
+  <div id="app" class="app-root">
+    <header class="app-header" role="banner">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-icon">G</div>
+        </div>
+        <h1 id="app-title">TaskFlow</h1>
+      </div>
+      <div class="header-center">
+        <input id="board-search" aria-label="Search mail"
+          placeholder="Search mail" />
+      </div>
+      <div class="header-right">
+        <div class="header-tabs">
+          <button class="tab-button theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+          <button class="tab-button">⚙️</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="split-layout" role="main">
+      <!-- LEFT PANE: Bookmarks -->
+      <aside id="left-pane" class="pane left-pane" role="complementary" aria-labelledby="bookmarks-heading">
+        <div class="bookmark-header">
+          <div class="bookmark-count">
+            <span id="bookmark-count">0 Bookmarks</span>
+          </div>
+          <div class="bookmark-actions">
+            <button class="bookmark-action-btn" id="bookmark-search-btn" title="Search bookmarks">🔍</button>
+            <button class="bookmark-action-btn" id="bookmark-filter-btn" title="Filter bookmarks">☰</button>
+            <button class="bookmark-action-btn" id="bookmark-options-btn" title="More options">⋮</button>
+          </div>
+        </div>
+        <div id="bookmarks-tree" class="bookmarks-tree" role="tree" aria-label="Bookmarks tree">
+          <!-- Bookmark tree renders here -->
+          <div class="loading">Loading bookmarks…</div>
+        </div>
+        <div class="drag-hint">
+          <span>Drag & Drop to rearrange</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANE: Board -->
+      <section id="right-pane" class="pane right-pane" role="region" aria-labelledby="board-heading">
+        <ol id="board" class="board board-list" role="application" aria-label="Task board">
+          <!-- Columns will be dynamically generated from config -->
+        </ol>
+      </section>
+    </main>
+
+    <!-- Modals, toasts, templates -->
+    <div id="modal-root" aria-hidden="true"></div>
+    <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <template id="task-template">
+      <div class="task-item" draggable="true" tabindex="0" role="button" aria-grabbed="false">
+        <div class="task-header">
+          <div class="task-status" title="Task status"></div>
+          <div class="task-title" contenteditable="false" aria-label="Task title"></div>
+        </div>
+        <div class="task-content">
+          <div class="task-desc" aria-hidden="false"></div>
+          <div class="task-tags"></div>
+        </div>
+        <div class="task-metadata">
+          <div class="task-due" title="Due date">📅</div>
+          <div class="task-started" title="Started"></div>
+        </div>
+      </div>
+    </template>
+
+    <template id="task-details-modal-template">
+      <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content trello-modal">
+          <div class="modal-header">
+            <div class="modal-header-left">
+              <select class="column-dropdown" id="modal-column-select">
+                <option value="Yesterday">Yesterday</option>
+                <option value="Today">Today</option>
+                <option value="This Week">This Week</option>
+                <option value="Later">Later</option>
+              </select>
+              <div class="overdue-alert" id="modal-overdue-alert" style="display: none;">
+                <span class="alert-icon">⚠️</span>
+                <span class="alert-text">Overdue</span>
+              </div>
+            </div>
+            <div class="modal-header-right">
+              <button class="modal-close" aria-label="Close modal">×</button>
+            </div>
+          </div>
+          
+          <div class="modal-body">
+            <div class="task-status-title-section">
+              <div class="status-dropdown-container">
+                <select class="status-dropdown" id="modal-status-select">
+                  <option value="todo">TODO</option>
+                  <option value="in-progress">IN PROGRESS</option>
+                  <option value="done">DONE</option>
+                </select>
+              </div>
+              <input type="text" class="task-title-input" id="modal-task-title" placeholder="Task title..." value="">
+            </div>
+            
+            <div class="description-section">
+              <div class="section-header">
+                <div class="section-title-container">
+                  <span class="section-icon">📝</span>
+                  <h3 class="section-title">Description</h3>
+                </div>
+              </div>
+              <div class="description-content">
+                <textarea class="description-textarea" id="modal-task-desc" placeholder="Add a more detailed description..."></textarea>
+              </div>
+            </div>
+            
+            <div class="details-section">
+              <div class="section-header">
+                <div class="section-title-container">
+                  <span class="section-icon">ℹ️</span>
+                  <h3 class="section-title">Details</h3>
+                </div>
+              </div>
+              <div class="details-grid">
+                <div class="detail-item">
+                  <label class="detail-label">Created</label>
+                  <div class="date-display" id="modal-created-date"></div>
+                </div>
+                <div class="detail-item">
+                  <label class="detail-label">Due Date</label>
+                  <input type="text" class="date-input" id="modal-due-date" placeholder="YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}">
+                </div>
+                <div class="detail-item">
+                  <label class="detail-label">Started</label>
+                  <input type="text" class="date-input" id="modal-started-date" placeholder="YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}">
+                </div>
+              </div>
+            </div>
+            
+            <div class="tags-section">
+              <div class="section-header">
+                <div class="section-title-container">
+                  <span class="section-icon">🏷️</span>
+                  <h3 class="section-title">Tags</h3>
+                </div>
+              </div>
+              <div class="tags-container" id="modal-task-tags">
+                <button class="add-tag-btn" id="modal-add-tag-btn">+</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button class="btn btn-primary" id="modal-save-btn" disabled>Save Changes</button>
+            <button class="btn btn-danger" id="modal-delete-btn">Delete Task</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Settings Modal Template -->
+    <template id="settings-modal-template">
+      <div class="modal-overlay">
+        <div class="settings-modal">
+          <div class="modal-header">
+            <h2>Settings</h2>
+            <button class="modal-close" aria-label="Close settings">×</button>
+          </div>
+          
+          <div class="modal-body">
+            <!-- Bookmarks Section -->
+            <div class="settings-section">
+              <h3 class="section-title">
+                <span class="section-icon">🔖</span>
+                Bookmark Settings
+              </h3>
+              <div class="settings-content">
+                <label class="settings-label">
+                  <span class="label-text">Bookmark Folder:</span>
+                  <select id="bookmark-folder-select" class="settings-select">
+                    <option value="all">All Bookmarks</option>
+                  </select>
+                </label>
+                <p class="settings-description">Select which bookmark folder to display in the left panel</p>
+              </div>
+            </div>
+
+            <!-- Columns Section -->
+            <div class="settings-section">
+              <h3 class="section-title">
+                <span class="section-icon">📋</span>
+                Column Management
+              </h3>
+              <div class="settings-content">
+                <div class="settings-actions">
+                  <button id="add-column-btn" class="btn btn-primary">Add New Column</button>
+                </div>
+                <div id="column-list" class="settings-list">
+                  <!-- Columns will be populated here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Tags Section -->
+            <div class="settings-section">
+              <h3 class="section-title">
+                <span class="section-icon">🏷️</span>
+                Tag Management
+              </h3>
+              <div class="settings-content">
+                <div class="settings-actions">
+                  <button id="add-tag-btn" class="btn btn-primary">Add New Tag</button>
+                </div>
+                <div id="tag-list" class="settings-list">
+                  <!-- Tags will be populated here -->
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button id="settings-reset-btn" class="btn btn-secondary">Reset to Default</button>
+            <button id="settings-save-btn" class="btn btn-primary">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script type="module" src="scripts/main.js"></script>
+  </div>
+</body>
+
+</html>
