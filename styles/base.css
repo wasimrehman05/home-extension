@@ -1,0 +1,71 @@
+/* /styles/base.css */
+:root {
+    /* Light Theme */
+    --bg-primary-light: #ffffff;
+    --bg-secondary-light: #f7f7f9;
+    --text-primary-light: #111111;
+    --text-secondary-light: #555555;
+    --border-light: #e0e0e0;
+    --accent-light: #007aff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+
+    /* Dark Theme (WIP - using light for now) */
+    --bg-primary-dark: #1e1e1e;
+    --bg-secondary-dark: #2a2a2a;
+    --text-primary-dark: #f0f0f0;
+    --text-secondary-dark: #aaaaaa;
+    --border-dark: #444444;
+    --accent-dark: #0a84ff;
+    --shadow-dark: rgba(0, 0, 0, 0.4);
+
+    /* Mapped variables */
+    --bg-primary: var(--bg-primary-light);
+    --bg-secondary: var(--bg-secondary-light);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --border-color: var(--border-light);
+    --accent-color: var(--accent-light);
+    --shadow-color: var(--shadow-light);
+
+    /* Component specific */
+    --status-todo: #8e8e93;
+    --status-inprogress: #ff9500;
+    --status-done: #34c759;
+    --danger-color: #ff3b30;
+
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --border-radius: 12px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Hide scrollbars but allow scrolling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBoard</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/layout.css">
+    <link rel="stylesheet" href="../styles/components.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <aside id="bookmarks-pane" class="pane left-pane" aria-labelledby="bookmarks-heading">
+            <header class="pane-header">
+                <h2 id="bookmarks-heading">Bookmarks</h2>
+                <div class="header-controls">
+                    <input type="search" id="bookmark-search" placeholder="Search bookmarks..."
+                        aria-label="Search bookmarks">
+                </div>
+            </header>
+            <div id="bookmarks-tree" class="pane-content" role="tree" aria-label="Bookmarks Tree">
+            </div>
+        </aside>
+
+        <main id="board-pane" class="pane right-pane" aria-labelledby="board-heading">
+            <header class="pane-header">
+                <h1 id="board-heading">Task Board</h1>
+                <div class="header-controls">
+                    <input type="search" id="task-search" placeholder="Search tasks..." aria-label="Search all tasks">
+                    <button id="add-task-btn" class="button-primary">+ New Task</button>
+                </div>
+            </header>
+            <div id="board-columns" class="pane-content">
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-overlay" class="hidden"></div>
+    <div id="task-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <form id="task-form">
+            <h2 id="modal-title">Edit Task</h2>
+            <input type="hidden" id="task-id">
+            <div class="form-group">
+                <label for="task-title">Title</label>
+                <input type="text" id="task-title" required>
+            </div>
+            <div class="form-group">
+                <label for="task-description">Description</label>
+                <textarea id="task-description" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="task-due-date">Due Date (dd-mm-yyyy)</label>
+                <input type="text" id="task-due-date" placeholder="e.g., 25-12-2025">
+            </div>
+            <div class="form-group">
+                <label for="task-tags">Tags (comma-separated)</label>
+                <input type="text" id="task-tags" placeholder="e.g., important, project-x">
+            </div>
+            <div class="form-group">
+                <label for="task-status">Status</label>
+                <select id="task-status">
+                    <option value="todo">To Do</option>
+                    <option value="inprogress">In Progress</option>
+                    <option value="done">Done</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="delete-task-btn" class="button-danger">Delete</button>
+                <button type="submit" class="button-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="../scripts/main.js"></script>
+</body>
+
+</html>
